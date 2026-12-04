@@ -270,6 +270,40 @@ a { color: var(--accent); }
 }
 
 /* ---------------------------------------------------------
+   COMO USO LA IA — cuatro tarjetas cortas, 2x2
+   --------------------------------------------------------- */
+.ia-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ia-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px 24px;
+  transition: border-color 260ms ease;
+}
+@media (hover: hover) {
+  .ia-card:hover { border-color: var(--border-strong); }
+}
+
+.ia-card-title {
+  font-size: 16px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+
+.ia-card-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------
    PROYECTOS — seccion destacada
    --------------------------------------------------------- */
 .section--projects {
@@ -529,6 +563,124 @@ a { color: var(--accent); }
 .frame--terminal .frame-body { background: var(--terminal-bg); }
 
 /* ---------------------------------------------------------
+   TARJETA DE LA CARTERA — lo que analiza antes de invertir
+   --------------------------------------------------------- */
+.project-desc--lead { margin-bottom: 18px; }
+.project-desc--cierre { margin-top: 22px; margin-bottom: 0; }
+
+.analisis {
+  margin: 0 0 0 40px;
+  max-width: 720px;
+}
+
+.analisis-item {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.analisis-item:last-child { border-bottom: 1px solid var(--border); }
+
+.analisis dt {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.analisis dd {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------
+   LABORATORIO DE PYTHON — tarjetas compactas
+   La consola queda a la vista y el codigo se abre con un <details>.
+   --------------------------------------------------------- */
+.lab { margin-top: 56px; }
+.lab-head { margin-bottom: 24px; }
+
+.lab-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  font-size: 24px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.lab-intro {
+  font-size: 16px;
+  color: var(--text-muted);
+  max-width: 640px;
+  margin: 8px 0 0 40px;
+}
+
+.lab-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.project--lab { padding: 28px 32px; }
+
+.lab-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+.lab-desc {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin: 4px 0 18px;
+}
+
+/* Consola mas baja que en la version de dos paneles: la tarjeta es compacta.
+   El panel de codigo conserva su alto. */
+.project--lab .frame-body--term { height: 240px; }
+
+.lab-code { margin-top: 14px; }
+
+.lab-code > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+}
+.lab-code > summary::-webkit-details-marker { display: none; }
+
+/* Flecha hecha con dos bordes: apunta a la derecha cerrada, abajo abierta. */
+.lab-code > summary::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 180ms ease;
+}
+.lab-code[open] > summary::before { transform: rotate(45deg); }
+
+@media (hover: hover) {
+  .lab-code > summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.lab-code .frame { margin-top: 10px; }
+
+/* ---------------------------------------------------------
    HERRAMIENTAS
    --------------------------------------------------------- */
 .chips {
@@ -664,4 +816,23 @@ a { color: var(--accent); }
     gap: 2px;
   }
   .contact-label { width: auto; }
+}
+
+/* Celular, secciones nuevas. Va al final para ganarle a las reglas de arriba. */
+@media (max-width: 640px) {
+  .ia-grid { grid-template-columns: minmax(0, 1fr); }
+
+  .project-desc--lead { margin-bottom: 14px; }
+  .project-desc--cierre { margin-bottom: 0; }
+
+  .analisis { margin-left: 0; }
+  .analisis-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .lab { margin-top: 40px; }
+  .lab-heading { gap: 14px; font-size: 20px; }
+  .lab-intro { margin-left: 0; }
+  .lab-title { font-size: 17px; }
 }

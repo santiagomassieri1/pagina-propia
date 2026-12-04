@@ -14,18 +14,17 @@ vercel.json         headers de caché para el deploy
 
 ## El CV
 
-Los botones del header descargan `cv/Santiago-Massieri-CV-ES.pdf` y
-`cv/Santiago-Massieri-CV-EN.pdf`.
+Los botones del header (y la fila "CV" de Contacto) descargan estos dos archivos:
 
-Los PDF se generan desde los `.docx` originales (que viven en la carpeta de arriba,
-`Documentos\Santiago`). Para regenerarlos después de editar un `.docx`, con Word instalado:
-
-```bash
-powershell -File scripts/cv-a-pdf.ps1
+```
+cv/Santiago-Massieri-CV-ES.pdf
+cv/Santiago-Massieri-CV-EN.pdf
 ```
 
-Si preferís hacerlo a mano: abrir el `.docx` en Word → Archivo → Guardar como → PDF,
-y reemplazar el archivo en `cv/` respetando el nombre.
+Para actualizar el CV, se reemplazan **a mano** por la versión nueva, respetando
+exactamente esos nombres: así los botones siguen funcionando sin tocar el HTML.
+
+La versión de una columna para portales con filtros ATS no va en la página.
 
 ## Las animaciones
 
@@ -62,9 +61,9 @@ y entrá a `http://localhost:4321`.
 
 ## Las consolas interactivas
 
-Cada proyecto tiene dos paneles: a la izquierda el código, a la derecha una
-consola donde el visitante puede correr el script de verdad y tipear sus propios
-números.
+Los tres scripts del "Laboratorio de Python" tienen cada uno una consola donde el
+visitante puede correr el script de verdad y tipear sus propios números. El código
+está escondido por defecto y se abre con "Ver código" (un `<details>` nativo, sin JS).
 
 Eso funciona con [Pyodide](https://pyodide.org): CPython compilado a
 WebAssembly, corriendo entero en el navegador. No hay servidor ejecutando nada.
@@ -72,8 +71,9 @@ WebAssembly, corriendo entero en el navegador. No hay servidor ejecutando nada.
 Detalles que conviene saber:
 
 - **El código que se muestra es el que se ejecuta.** `runner.js` lee el texto del
-  panel de la izquierda (`textContent`), así que no hay dos copias que se puedan
-  desincronizar. Para actualizar un script, editás el bloque
+  bloque de código (`textContent`), así que no hay dos copias que se puedan
+  desincronizar. Funciona igual con "Ver código" cerrado: el `<details>` esconde el
+  bloque, pero sigue en el DOM. Para actualizar un script, editás el bloque
   `<code id="codigo-N">` en `index.html` y listo.
 - **Pyodide se descarga recién al primer clic en "▶ Ejecutar"** (pesa varios MB).
   Después queda en caché del navegador y las corridas siguientes son inmediatas.

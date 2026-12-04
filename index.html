@@ -145,7 +145,7 @@
   <section class="section" aria-labelledby="t-ia">
     <div class="wrap section-grid">
       <h2 class="section-title reveal" id="t-ia"><span class="section-index" aria-hidden="true">02</span>Cómo uso la IA</h2>
-      <ul class="section-body ia-grid" data-stagger>
+      <ul class="section-body ia-grid" data-stagger="90">
         <li class="ia-card reveal">
           <svg class="ia-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.6C10.2 5.3 7.8 4.9 4.5 5.1v12.4c3.3-.2 5.7.2 7.5 1.5 1.8-1.3 4.2-1.7 7.5-1.5V5.1c-3.3-.2-5.7.2-7.5 1.5Z"/><path d="M12 6.6V19"/></svg>
           <h3 class="ia-title">Estudiar</h3>
@@ -190,32 +190,49 @@
 
         <!-- Proyecto principal: la cartera. La unica superficie navy de la pagina. -->
         <article class="feature reveal" aria-labelledby="t-cartera">
-          <div class="feature-head">
-            <h3 class="feature-title" id="t-cartera">Gestión de cartera propia de CEDEARs</h3>
-            <p class="feature-meta">Mayo 2026 – actualidad</p>
-            <p class="feature-text">
-              Armé desde cero y gestiono mi propia cartera de CEDEARs en IOL. Antes de invertir en
-              una empresa analizo:
-            </p>
-          </div>
-          <dl class="feature-list">
-            <div class="feature-item">
-              <dt>Resultados</dt>
-              <dd>ingresos, EBIT y márgenes</dd>
-            </div>
-            <div class="feature-item">
-              <dt>Balance</dt>
-              <dd>deuda, caja neta y ROIC</dd>
-            </div>
-            <div class="feature-item">
-              <dt>Flujo de caja</dt>
-              <dd>capex, recompras, dividendos y free cash flow</dd>
-            </div>
-            <div class="feature-item">
-              <dt>Valuación</dt>
-              <dd>múltiplos frente a su historia y al sector, y valor intrínseco con margen de seguridad</dd>
-            </div>
-          </dl>
+          <h3 class="feature-title" id="t-cartera">Gestión de cartera propia de CEDEARs</h3>
+          <p class="feature-meta">Mayo 2026 – actualidad</p>
+          <p class="feature-text">
+            Armé desde cero y gestiono mi propia cartera de CEDEARs en IOL. Antes de invertir, cada
+            empresa pasa por estos cuatro pasos:
+          </p>
+
+          <!-- El metodo como proceso de 4 pasos. data-stagger="220": los pasos
+               entran de a uno, 220 ms entre cada uno (anim.js); data-juntos: entran
+               los cuatro apenas asoma el primero, tambien en celular. La linea que los
+               une son tramos entre icono e icono (::after de cada paso), que se
+               dibujan en orden despues de que aparece su paso. -->
+          <ol class="proceso" data-stagger="220" data-juntos>
+            <li class="paso reveal">
+              <span class="paso-icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M4 19.5h16"/><path d="m5 15.5 4.2-4.2 3.1 3.1 6.2-6.2"/><path d="M14.6 8.2h3.9v3.9"/></svg>
+              </span>
+              <h4 class="paso-titulo">Resultados</h4>
+              <p class="paso-detalle">ingresos, EBIT y márgenes</p>
+            </li>
+            <li class="paso reveal">
+              <span class="paso-icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M12 4.5v15M8 19.5h8"/><path d="M5.5 7.5h13"/><path d="M5.5 7.5 3 13a2.6 2.6 0 0 0 5 0L5.5 7.5ZM18.5 7.5 16 13a2.6 2.6 0 0 0 5 0l-2.5-5.5Z"/></svg>
+              </span>
+              <h4 class="paso-titulo">Balance</h4>
+              <p class="paso-detalle">deuda, caja neta y ROIC</p>
+            </li>
+            <li class="paso reveal">
+              <span class="paso-icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M4 8.5h14.5"/><path d="m15 5 3.5 3.5L15 12"/><path d="M20 15.5H5.5"/><path d="M9 12l-3.5 3.5L9 19"/></svg>
+              </span>
+              <h4 class="paso-titulo">Flujo de caja</h4>
+              <p class="paso-detalle">capex, recompras, dividendos y free cash flow</p>
+            </li>
+            <li class="paso reveal">
+              <span class="paso-icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M12.7 3.8h6a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-.44 1.06l-7.6 7.6a1.5 1.5 0 0 1-2.12 0l-6-6a1.5 1.5 0 0 1 0-2.12l7.6-7.6a1.5 1.5 0 0 1 1.06-.44Z"/><circle cx="16" cy="8" r="1.3"/></svg>
+              </span>
+              <h4 class="paso-titulo">Valuación</h4>
+              <p class="paso-detalle">múltiplos frente a su historia y al sector, y valor intrínseco con margen de seguridad</p>
+            </li>
+          </ol>
+
           <p class="feature-text feature-close">
             Comparo candidatas en una planilla de Excel propia y sigo el rendimiento en pesos y en
             dólares, ajustado por CCL.
@@ -236,7 +253,7 @@
 
           <ul class="lab-grid">
             <li class="lab-card frame reveal" data-script="1">
-              <p class="lab-file frame-file" aria-hidden="true">python interes_compuesto.py</p>
+              <p class="lab-file frame-file"><span class="lab-cmd">python </span>interes_compuesto.py</p>
               <h4 class="lab-title">Calculadora de interés compuesto</h4>
               <p class="lab-desc">Proyecta una inversión con aporte mensual y compara cinco escenarios de rendimiento.</p>
               <div class="lab-actions">
@@ -246,7 +263,7 @@
             </li>
 
             <li class="lab-card frame reveal" data-script="2">
-              <p class="lab-file frame-file" aria-hidden="true">python evaluador_cedears.py</p>
+              <p class="lab-file frame-file"><span class="lab-cmd">python </span>evaluador_cedears.py</p>
               <h4 class="lab-title">Evaluador de CEDEARs</h4>
               <p class="lab-desc">Calcula la ganancia en pesos y en dólares ajustada por el dólar CCL.</p>
               <div class="lab-actions">
@@ -256,7 +273,7 @@
             </li>
 
             <li class="lab-card frame reveal" data-script="3">
-              <p class="lab-file frame-file" aria-hidden="true">python evaluador_preguntas.py</p>
+              <p class="lab-file frame-file"><span class="lab-cmd">python </span>evaluador_preguntas.py</p>
               <h4 class="lab-title">Evaluador de preguntas</h4>
               <p class="lab-desc">Un autotest para repasar conceptos de programación.</p>
               <div class="lab-actions">

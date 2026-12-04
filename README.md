@@ -45,7 +45,13 @@ y la distancia del desplazamiento en `.js .reveal { transform: translateY(14px) 
 de `css/styles.css`.
 
 Para animar un elemento nuevo, agregale la clase `reveal`. Si querés que un grupo entre
-escalonado, poné `data-stagger` en el contenedor.
+escalonado, poné `data-stagger` en el contenedor. Con un número (`data-stagger="90"`) ese
+grupo usa ese retardo en ms en vez de `PASO`. Con `data-juntos`, el grupo entra entero
+apenas asoma cualquiera de sus elementos (lo usan los 4 pasos de la tarjeta de CEDEARs,
+para que en celular no aparezcan de a uno al scrollear).
+
+La línea que une los 4 pasos son tramos `::after` de cada paso, que se dibujan una sola
+vez en menos de 1 s. Sus tiempos están en `css/styles.css`, junto a `.proceso`.
 
 ## Ver el sitio localmente
 
@@ -74,8 +80,9 @@ esté abierto cuando la consola empieza a escribir.
 **Un detalle que no hay que romper:** `runner.js` lee el nombre del archivo subiendo
 desde el botón Ejecutar hasta un elemento con clase `frame` y buscando adentro un
 `.frame-file` con el texto `python <archivo>`. Por eso cada tarjeta tiene la clase
-`frame` y un `.frame-file` (el "python " está en el HTML, oculto a la vista). Si se
-saca, `runner.js` falla al ejecutar.
+`frame` y un `.frame-file` que se ve como `interes_compuesto.py`: el `python ` está en
+el HTML dentro de un `<span class="lab-cmd">` oculto. Si se saca, `runner.js` falla al
+ejecutar.
 
 Eso funciona con [Pyodide](https://pyodide.org): CPython compilado a
 WebAssembly, corriendo entero en el navegador. No hay servidor ejecutando nada.

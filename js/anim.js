@@ -77,14 +77,24 @@
     }
 
     // Escalonado: los .reveal que comparten un padre [data-stagger]
-    // entran uno detras del otro en vez de todos juntos.
+    // entran uno detras del otro en vez de todos juntos. Si data-stagger
+    // trae un numero, ese es el paso en ms para ese grupo (si no, PASO).
+    // Con data-juntos, el grupo entra entero apenas asoma cualquiera de
+    // sus elementos: sirve para una secuencia que se lee como una sola
+    // cosa (los pasos del proceso), aunque en celular quede apilada.
     var grupos = document.querySelectorAll('[data-stagger]');
     for (var g = 0; g < grupos.length; g++) {
+      var paso = parseInt(grupos[g].getAttribute('data-stagger'), 10) || PASO;
       var hijos = grupos[g].querySelectorAll('.reveal');
       for (var h = 0; h < hijos.length; h++) {
         var turno = h < TOPE ? h : TOPE;
-        hijos[h].style.transitionDelay = (turno * PASO) + 'ms';
+        hijos[h].style.transitionDelay = (turno * paso) + 'ms';
       }
+    }
+
+    function companeros(nodo) {
+      var grupo = nodo.parentNode && nodo.parentNode.closest('[data-juntos]');
+      return grupo ? [].slice.call(grupo.querySelectorAll('.reveal')) : [nodo];
     }
 
     var pendientes = todos.slice();
@@ -92,8 +102,11 @@
     var observador = new IntersectionObserver(function (entradas) {
       for (var i = 0; i < entradas.length; i++) {
         if (!entradas[i].isIntersecting) continue;
-        revelar(entradas[i].target, false);
-        observador.unobserve(entradas[i].target);
+        var juntos = companeros(entradas[i].target);
+        for (var c = 0; c < juntos.length; c++) {
+          revelar(juntos[c], false);
+          observador.unobserve(juntos[c]);
+        }
       }
     }, {
       // Se dispara un poco antes de que el elemento toque el borde inferior,

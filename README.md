@@ -6,6 +6,7 @@ Sitio estático (HTML + CSS + JS, sin build, sin backend, sin base de datos).
 index.html          contenido de la página, incluido el código Python de los 3 proyectos
 css/styles.css      todos los estilos
 js/runner.js        motor que ejecuta los scripts de Python en el navegador
+js/lab.js           abre y cierra el panel del Laboratorio (no ejecuta nada)
 js/anim.js          animaciones de entrada al hacer scroll
 cv/                 CV en PDF, español e inglés (los que descargan los botones)
 img/                imagen de preview para compartir el link (ver img/LEEME.txt)
@@ -61,9 +62,20 @@ y entrá a `http://localhost:4321`.
 
 ## Las consolas interactivas
 
-Los tres scripts del "Laboratorio de Python" tienen cada uno una consola donde el
-visitante puede correr el script de verdad y tipear sus propios números. El código
-está escondido por defecto y se abre con "Ver código" (un `<details>` nativo, sin JS).
+Los tres scripts del "Laboratorio de Python" son tres tarjetas chicas con
+"▶ Ejecutar" y "Ver código". Al tocar uno, se abre debajo de la fila un panel
+compartido con la consola (donde el visitante corre el script de verdad y tipea sus
+propios números) o el código de ese script. Se ve un script por vez.
+
+El panel lo abre y lo cierra `js/lab.js`; la ejecución es toda de `runner.js`, que
+no sabe nada del panel. `lab.js` se carga antes que `runner.js` para que el panel ya
+esté abierto cuando la consola empieza a escribir.
+
+**Un detalle que no hay que romper:** `runner.js` lee el nombre del archivo subiendo
+desde el botón Ejecutar hasta un elemento con clase `frame` y buscando adentro un
+`.frame-file` con el texto `python <archivo>`. Por eso cada tarjeta tiene la clase
+`frame` y un `.frame-file` (el "python " está en el HTML, oculto a la vista). Si se
+saca, `runner.js` falla al ejecutar.
 
 Eso funciona con [Pyodide](https://pyodide.org): CPython compilado a
 WebAssembly, corriendo entero en el navegador. No hay servidor ejecutando nada.
@@ -72,8 +84,8 @@ Detalles que conviene saber:
 
 - **El código que se muestra es el que se ejecuta.** `runner.js` lee el texto del
   bloque de código (`textContent`), así que no hay dos copias que se puedan
-  desincronizar. Funciona igual con "Ver código" cerrado: el `<details>` esconde el
-  bloque, pero sigue en el DOM. Para actualizar un script, editás el bloque
+  desincronizar. Funciona igual con el código cerrado: el panel lo esconde, pero
+  sigue en el DOM. Para actualizar un script, editás el bloque
   `<code id="codigo-N">` en `index.html` y listo.
 - **Pyodide se descarga recién al primer clic en "▶ Ejecutar"** (pesa varios MB).
   Después queda en caché del navegador y las corridas siguientes son inmediatas.
@@ -103,11 +115,14 @@ Dos cuidados:
 
 Se cargan por CDN, no hay nada instalado:
 
+- Schibsted Grotesk, desde Google Fonts, con `display=swap` (el texto se ve de entrada
+  con la fuente del sistema y cambia cuando termina de bajar).
 - Pyodide, desde `cdn.jsdelivr.net` (se pide sólo al ejecutar).
-- highlight.js, desde `cdnjs.cloudflare.com` (resaltado del código).
+- highlight.js, desde `cdnjs.cloudflare.com` (resaltado del código). El tema de colores
+  es propio, está al final de la sección del Laboratorio en `css/styles.css`.
 
-Si alguno no carga, la página sigue funcionando: el código se ve sin colores y
-la consola avisa que no pudo cargar Python.
+Si alguno no carga, la página sigue funcionando: la tipografía cae a la del sistema,
+el código se ve sin colores y la consola avisa que no pudo cargar Python.
 
 ## Cambiar textos
 
@@ -143,11 +158,17 @@ Si algún deploy falla, el detalle está en el panel de Vercel, en la pestaña
 
 ## Colores
 
-Están todos como variables al principio de `css/styles.css`:
+Están todos como variables al principio de `css/styles.css`. Es la misma paleta del
+banner de LinkedIn:
 
 ```css
---accent: #123a5c;   /* azul marino, el único color de acento */
---bg:     #fafbfc;   /* fondo de la página */
+--navy:       #13233F;  /* texto principal y títulos */
+--teal:       #1F8A7E;  /* acento: íconos, líneas, foco, detalles */
+--teal-ink:   #17756B;  /* links y botones con texto */
+--teal-light: #5CC9BA;  /* acento sobre fondos oscuros (consola) */
+--bg:         #F6F5F1;  /* fondo cálido */
 ```
 
-Cambiando `--accent` cambia el acento de toda la página de una.
+Los tres verdes son el mismo color de marca en tres luminosidades. `#1F8A7E` no llega
+al contraste mínimo AA como texto chico (3,9:1 sobre el fondo), así que donde hay
+texto se usa `#17756B` (5,1:1), y sobre la consola oscura `#5CC9BA` (8,7:1).

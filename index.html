@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Santiago Massieri — Ciencias del Comportamiento, IA y Finanzas</title>
 <meta name="description" content="Estudiante de Ciencias del Comportamiento en la Universidad de Palermo. Uso IA generativa todos los días para estudiar, investigar y analizar empresas, y gestiono mi propia cartera de CEDEARs.">
-<meta name="theme-color" content="#123a5c">
+<meta name="theme-color" content="#F6F5F1">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Santiago Massieri — Ciencias del Comportamiento, IA y Finanzas">
@@ -62,10 +62,14 @@
 }
 </script>
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23123a5c'/%3E%3Ctext x='16' y='22' font-family='Segoe UI,Arial,sans-serif' font-size='14' font-weight='600' fill='%23ffffff' text-anchor='middle'%3ESM%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2313233F'/%3E%3Cpath d='M9 22.5h14' stroke='%231F8A7E' stroke-width='2.4' stroke-linecap='round'/%3E%3Ctext x='16' y='18.5' font-family='Segoe UI,Arial,sans-serif' font-size='12.5' font-weight='700' fill='%23F6F5F1' text-anchor='middle'%3ESM%3C/text%3E%3C/svg%3E">
 
+<!-- Una sola familia, variable, con display=swap: el texto se ve de entrada con
+     la fuente del sistema y cambia a Schibsted Grotesk cuando termina de bajar. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
 <link rel="stylesheet" href="css/styles.css">
 
 <!-- Marca que hay JS ANTES de pintar: sin esto, si el JS falla, los elementos
@@ -76,89 +80,100 @@
 
 <a class="skip-link" href="#proyectos">Ir a proyectos</a>
 
-<!-- ============ HEADER ============ -->
-<header class="header">
+<!-- ============ HERO ============ -->
+<header class="hero">
   <div class="wrap" data-stagger>
-    <p class="eyebrow reveal">Perfil profesional</p>
-    <h1 class="name reveal">Santiago Massieri</h1>
-    <p class="headline reveal">
-      <span>Estudiante de Ciencias del Comportamiento</span>
-      <span class="sep" aria-hidden="true">/</span>
-      <span>IA Generativa</span>
-      <span class="sep" aria-hidden="true">/</span>
-      <span>Finanzas</span>
+    <h1 class="hero-name reveal">Santiago Massieri</h1>
+    <p class="hero-roles reveal">
+      <span>Estudiante de Ciencias del Comportamiento<span class="sep" aria-hidden="true">/</span></span>
+      <span class="role">IA Generativa<span class="sep" aria-hidden="true">/</span></span>
+      <span class="role">Finanzas</span>
     </p>
 
-    <div class="actions reveal">
-      <a class="btn btn--solid" href="cv/Santiago-Massieri-CV-ES.pdf" download title="Currículum en español, formato PDF">
-        <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-          <path d="M8 1v9m0 0L4.5 6.5M8 10l3.5-3.5M2 13.5h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+    <div class="hero-actions reveal">
+      <a class="btn btn--primary hero-cv" href="cv/Santiago-Massieri-CV-ES.pdf" download title="Currículum en español, formato PDF">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
         Descargar CV (Español)
       </a>
-      <a class="btn" href="cv/Santiago-Massieri-CV-EN.pdf" download title="Résumé in English, PDF format">
-        <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-          <path d="M8 1v9m0 0L4.5 6.5M8 10l3.5-3.5M2 13.5h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+      <a class="btn btn--secondary hero-cv-en" href="cv/Santiago-Massieri-CV-EN.pdf" download title="Résumé in English, PDF format">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
         Download CV (English)
       </a>
+      <!-- LinkedIn y Email van agrupados: si no entran en la fila, bajan juntos
+           en vez de dejar uno solo colgado. -->
+      <div class="hero-links">
+        <a class="btn btn--quiet" href="https://linkedin.com/in/santiagomassieri" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8.2 10.6v5.9M8.2 7.7v.05M11.8 16.5v-3.4a2.2 2.2 0 0 1 4.4 0v3.4M11.8 10.6v5.9"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn btn--quiet" href="mailto:santiagomassieri1@gmail.com">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.2 7.5 5.6 7.5-5.6"/></svg>
+          Email
+        </a>
+      </div>
     </div>
   </div>
 </header>
 
 <main>
 
-  <!-- ============ SOBRE MI ============ -->
-  <section class="section section--compact" aria-labelledby="sobre-mi-title">
-    <div class="wrap" data-stagger>
-      <h2 class="section-title reveal" id="sobre-mi-title">Sobre mí</h2>
-      <p class="lede reveal">
-        Estudio la Licenciatura en Ciencias del Comportamiento en la Universidad de Palermo
-        (1er año), carrera interdisciplinaria que combina neurociencia, economía del
-        comportamiento, datos, marketing y tecnología para entender cómo decide la gente y
-        aplicarlo a negocios.
-      </p>
-      <p class="lede reveal">
-        Mi foco está en la IA generativa, la cual uso todos los días para investigar, estudiar,
-        organizar información y automatizar procesos.
-      </p>
-      <p class="lede reveal">
-        Fuera de la facultad gestiono mi propia cartera de CEDEARs con análisis fundamental: leo
-        estados financieros y comparo empresas en una planilla de Excel propia. También escribí
-        algunos scripts básicos en Python.
-      </p>
+  <!-- ============ 01 SOBRE MI ============ -->
+  <section class="section" aria-labelledby="t-sobre">
+    <div class="wrap section-grid">
+      <h2 class="section-title reveal" id="t-sobre"><span class="section-index" aria-hidden="true">01</span>Sobre mí</h2>
+      <div class="section-body prose" data-stagger>
+        <p class="reveal">
+          Estudio la Licenciatura en Ciencias del Comportamiento en la Universidad de Palermo
+          (1er año), carrera interdisciplinaria que combina neurociencia, economía del
+          comportamiento, datos, marketing y tecnología para entender cómo decide la gente y
+          aplicarlo a negocios.
+        </p>
+        <p class="reveal">
+          Mi foco está en la IA generativa, la cual uso todos los días para investigar, estudiar,
+          organizar información y automatizar procesos.
+        </p>
+        <p class="reveal">
+          Fuera de la facultad gestiono mi propia cartera de CEDEARs con análisis fundamental: leo
+          estados financieros y comparo empresas en una planilla de Excel propia. También escribí
+          algunos scripts básicos en Python.
+        </p>
+      </div>
     </div>
   </section>
 
-  <!-- ============ COMO USO LA IA ============ -->
-  <section class="section section--compact" aria-labelledby="ia-title">
-    <div class="wrap">
-      <h2 class="section-title reveal" id="ia-title">Cómo uso la IA</h2>
-      <ul class="ia-grid" data-stagger>
+  <!-- ============ 02 COMO USO LA IA ============ -->
+  <section class="section" aria-labelledby="t-ia">
+    <div class="wrap section-grid">
+      <h2 class="section-title reveal" id="t-ia"><span class="section-index" aria-hidden="true">02</span>Cómo uso la IA</h2>
+      <ul class="section-body ia-grid" data-stagger>
         <li class="ia-card reveal">
-          <h3 class="ia-card-title">Estudiar</h3>
-          <p class="ia-card-text">
+          <svg class="ia-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.6C10.2 5.3 7.8 4.9 4.5 5.1v12.4c3.3-.2 5.7.2 7.5 1.5 1.8-1.3 4.2-1.7 7.5-1.5V5.1c-3.3-.2-5.7.2-7.5 1.5Z"/><path d="M12 6.6V19"/></svg>
+          <h3 class="ia-title">Estudiar</h3>
+          <p class="ia-text">
             Armo resúmenes, practico ejercicios y preparo parciales con Claude y NotebookLM a
             partir del material de cada materia.
           </p>
         </li>
         <li class="ia-card reveal">
-          <h3 class="ia-card-title">Analizar información</h3>
-          <p class="ia-card-text">
+          <svg class="ia-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19.5h16"/><path d="M6.5 16.2v-3.7M10.2 16.2V8.6"/><circle cx="15.6" cy="10.4" r="3.2"/><path d="m17.9 12.7 2.3 2.3"/></svg>
+          <h3 class="ia-title">Analizar información</h3>
+          <p class="ia-text">
             Uso Claude para analizar empresas antes de invertir —resultados, balance, flujo de
             caja y valuación—, siempre chequeando los datos con sus fuentes.
           </p>
         </li>
         <li class="ia-card reveal">
-          <h3 class="ia-card-title">Organizar información</h3>
-          <p class="ia-card-text">
+          <svg class="ia-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 4.2 8 4-8 4-8-4 8-4Z"/><path d="m4 12.2 8 4 8-4"/><path d="m4 16.2 8 4 8-4"/></svg>
+          <h3 class="ia-title">Organizar información</h3>
+          <p class="ia-text">
             Trabajo con proyectos de Claude separados por materia y por tema, con el material y el
             contexto de cada uno, para tener todo ordenado y retomar cualquier tema rápido.
           </p>
         </li>
         <li class="ia-card reveal">
-          <h3 class="ia-card-title">Automatizar tareas</h3>
-          <p class="ia-card-text">
+          <svg class="ia-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.6 4.4v3.7h-3.7"/><path d="M12 8.2v4l2.7 1.7"/></svg>
+          <h3 class="ia-title">Automatizar tareas</h3>
+          <p class="ia-text">
             Tengo tareas programadas con IA que me arman un resumen diario del mercado y de las
             empresas de mi cartera, y que me ayudan a organizar mi búsqueda laboral.
           </p>
@@ -167,100 +182,115 @@
     </div>
   </section>
 
-  <!-- ============ PROYECTOS (seccion destacada) ============ -->
-  <section class="section section--projects" id="proyectos" aria-labelledby="proyectos-title">
-    <div class="wrap">
+  <!-- ============ 03 PROYECTOS ============ -->
+  <section class="section" id="proyectos" aria-labelledby="t-proyectos">
+    <div class="wrap section-grid">
+      <h2 class="section-title reveal" id="t-proyectos"><span class="section-index" aria-hidden="true">03</span>Proyectos</h2>
+      <div class="section-body">
 
-      <header class="projects-head" data-stagger>
-        <h2 class="section-title section-title--lg reveal" id="proyectos-title">Proyectos</h2>
-      </header>
+        <!-- Proyecto principal: la cartera. La unica superficie navy de la pagina. -->
+        <article class="feature reveal" aria-labelledby="t-cartera">
+          <div class="feature-head">
+            <h3 class="feature-title" id="t-cartera">Gestión de cartera propia de CEDEARs</h3>
+            <p class="feature-meta">Mayo 2026 – actualidad</p>
+            <p class="feature-text">
+              Armé desde cero y gestiono mi propia cartera de CEDEARs en IOL. Antes de invertir en
+              una empresa analizo:
+            </p>
+          </div>
+          <dl class="feature-list">
+            <div class="feature-item">
+              <dt>Resultados</dt>
+              <dd>ingresos, EBIT y márgenes</dd>
+            </div>
+            <div class="feature-item">
+              <dt>Balance</dt>
+              <dd>deuda, caja neta y ROIC</dd>
+            </div>
+            <div class="feature-item">
+              <dt>Flujo de caja</dt>
+              <dd>capex, recompras, dividendos y free cash flow</dd>
+            </div>
+            <div class="feature-item">
+              <dt>Valuación</dt>
+              <dd>múltiplos frente a su historia y al sector, y valor intrínseco con margen de seguridad</dd>
+            </div>
+          </dl>
+          <p class="feature-text feature-close">
+            Comparo candidatas en una planilla de Excel propia y sigo el rendimiento en pesos y en
+            dólares, ajustado por CCL.
+          </p>
+        </article>
 
-      <!-- Proyecto 01: cartera propia. Sin codigo ni consola: es analisis, no software. -->
-      <article class="project reveal">
-        <div class="project-head">
-          <span class="project-num" aria-hidden="true">01</span>
-          <div class="project-heading-text">
-            <h3 class="project-title">Gestión de cartera propia de CEDEARs</h3>
-            <p class="project-meta">Mayo 2026 – actualidad</p>
-          </div>
-        </div>
-        <p class="project-desc project-desc--lead">
-          Armé desde cero y gestiono mi propia cartera de CEDEARs en IOL. Antes de invertir en una
-          empresa analizo:
-        </p>
-        <dl class="analisis">
-          <div class="analisis-item">
-            <dt>Resultados</dt>
-            <dd>ingresos, EBIT y márgenes</dd>
-          </div>
-          <div class="analisis-item">
-            <dt>Balance</dt>
-            <dd>deuda, caja neta y ROIC</dd>
-          </div>
-          <div class="analisis-item">
-            <dt>Flujo de caja</dt>
-            <dd>capex, recompras, dividendos y free cash flow</dd>
-          </div>
-          <div class="analisis-item">
-            <dt>Valuación</dt>
-            <dd>múltiplos frente a su historia y al sector, y valor intrínseco con margen de seguridad</dd>
-          </div>
-        </dl>
-        <p class="project-desc project-desc--cierre">
-          Comparo candidatas en una planilla de Excel propia y sigo el rendimiento en pesos y en
-          dólares, ajustado por CCL.
-        </p>
-      </article>
-
-      <!-- Proyecto 02: Laboratorio de Python. Tres tarjetas compactas: la consola
-           queda a la vista y el codigo se abre con "Ver codigo" (<details> nativo).
-           runner.js lee el script con textContent, que funciona igual aunque el
-           <details> este cerrado: el elemento sigue en el DOM. -->
-      <div class="lab">
-        <header class="lab-head" data-stagger>
-          <h3 class="lab-heading reveal">
-            <span class="project-num" aria-hidden="true">02</span>
-            Laboratorio de Python
-          </h3>
+        <!-- Laboratorio de Python.
+             Cada tarjeta lleva la clase "frame" y un ".frame-file" con el texto
+             "python <archivo>": runner.js sube desde el boton Ejecutar hasta un .frame
+             para leer el nombre del archivo, y sin eso falla. La consola y el codigo
+             viven en el panel de abajo (lab-stage); lab.js lo abre y lo cierra. -->
+        <div class="lab">
+          <h3 class="lab-heading reveal">Laboratorio de Python</h3>
           <p class="lab-intro reveal">
             Tres scripts de consola que escribí aprendiendo Python por mi cuenta. Nivel inicial:
             variables, bucles, funciones y manejo de errores.
           </p>
-        </header>
 
-        <!-- Sin data-stagger a proposito: las tarjetas entran a pantalla con
-             bastante scroll de diferencia; escalonarlas solo atrasa la ultima. -->
-        <ol class="lab-list">
-
-        <!-- Script 1 -->
-        <li class="project project--lab reveal">
-          <h4 class="lab-title">Calculadora de interés compuesto</h4>
-          <p class="lab-desc">
-            Proyecta una inversión con aporte mensual y compara cinco escenarios de rendimiento.
-          </p>
-
-          <div class="frame frame--terminal">
-            <div class="frame-bar">
-              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="frame-file">consola — python interes_compuesto.py</span>
-              <button type="button" class="frame-run" data-codigo="codigo-1" data-term="term-1">▶ Ejecutar</button>
-            </div>
-            <div class="frame-body frame-body--term">
-              <div class="term" id="term-1" role="log" aria-live="polite" aria-label="Consola interactiva de la calculadora de interés compuesto">
-                <div class="term-line term-sys">$ python interes_compuesto.py</div>
-                <div class="term-line term-sys">Presioná ▶ Ejecutar para correr el script con Python real en el navegador.</div>
+          <ul class="lab-grid">
+            <li class="lab-card frame reveal" data-script="1">
+              <p class="lab-file frame-file" aria-hidden="true">python interes_compuesto.py</p>
+              <h4 class="lab-title">Calculadora de interés compuesto</h4>
+              <p class="lab-desc">Proyecta una inversión con aporte mensual y compara cinco escenarios de rendimiento.</p>
+              <div class="lab-actions">
+                <button type="button" class="btn btn--primary btn--sm frame-run" data-codigo="codigo-1" data-term="term-1" aria-controls="consola-1">▶ Ejecutar</button>
+                <button type="button" class="btn btn--secondary btn--sm lab-ver" data-script="1" aria-controls="codigo-panel-1" aria-expanded="false">Ver código</button>
               </div>
-            </div>
-          </div>
+            </li>
 
-          <details class="lab-code">
-            <summary>Ver código</summary>
-            <div class="frame frame--editor">
-              <div class="frame-bar">
-                <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="frame-file">interes_compuesto.py</span>
+            <li class="lab-card frame reveal" data-script="2">
+              <p class="lab-file frame-file" aria-hidden="true">python evaluador_cedears.py</p>
+              <h4 class="lab-title">Evaluador de CEDEARs</h4>
+              <p class="lab-desc">Calcula la ganancia en pesos y en dólares ajustada por el dólar CCL.</p>
+              <div class="lab-actions">
+                <button type="button" class="btn btn--primary btn--sm frame-run" data-codigo="codigo-2" data-term="term-2" aria-controls="consola-2">▶ Ejecutar</button>
+                <button type="button" class="btn btn--secondary btn--sm lab-ver" data-script="2" aria-controls="codigo-panel-2" aria-expanded="false">Ver código</button>
               </div>
-              <div class="frame-body frame-body--code">
+            </li>
+
+            <li class="lab-card frame reveal" data-script="3">
+              <p class="lab-file frame-file" aria-hidden="true">python evaluador_preguntas.py</p>
+              <h4 class="lab-title">Evaluador de preguntas</h4>
+              <p class="lab-desc">Un autotest para repasar conceptos de programación.</p>
+              <div class="lab-actions">
+                <button type="button" class="btn btn--primary btn--sm frame-run" data-codigo="codigo-3" data-term="term-3" aria-controls="consola-3">▶ Ejecutar</button>
+                <button type="button" class="btn btn--secondary btn--sm lab-ver" data-script="3" aria-controls="codigo-panel-3" aria-expanded="false">Ver código</button>
+              </div>
+            </li>
+          </ul>
+
+          <!-- Panel compartido. Muestra la consola y/o el codigo del script activo.
+               Sin JS se ve todo abierto; con JS arranca cerrado. -->
+          <div class="lab-stage" id="lab-stage">
+
+            <div class="lab-panel" id="panel-1" data-script="1">
+              <div class="console" id="consola-1">
+                <div class="console-bar">
+                  <span class="console-file">interes_compuesto.py</span>
+                  <button type="button" class="panel-close" data-script="1" data-cierra="consola" aria-label="Cerrar la consola">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 7 10 10M17 7 7 17"/></svg>
+                  </button>
+                </div>
+                <div class="term" id="term-1" role="log" aria-live="polite" aria-label="Consola interactiva de la calculadora de interés compuesto">
+                  <div class="term-line term-sys">$ python interes_compuesto.py</div>
+                  <div class="term-line term-sys">Presioná ▶ Ejecutar para correr el script con Python real en el navegador.</div>
+                </div>
+              </div>
+              <div class="codeview" id="codigo-panel-1">
+                <div class="codeview-bar">
+                  <span class="codeview-file">interes_compuesto.py</span>
+                  <button type="button" class="panel-close" data-script="1" data-cierra="codigo" aria-label="Cerrar el código">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 7 10 10M17 7 7 17"/></svg>
+                  </button>
+                </div>
+                <div class="codeview-body">
 <pre class="code"><code class="language-python" id="codigo-1">dato_valido=False
 while dato_valido==False:
     try:
@@ -300,40 +330,31 @@ for tasa in tasas_a_comparar:
 
 y=input('press enter')
 </code></pre>
+                </div>
               </div>
             </div>
-          </details>
-        </li>
 
-        <!-- Script 2 -->
-        <li class="project project--lab reveal">
-          <h4 class="lab-title">Evaluador de CEDEARs</h4>
-          <p class="lab-desc">
-            Calcula la ganancia en pesos y en dólares ajustada por el dólar CCL.
-          </p>
-
-          <div class="frame frame--terminal">
-            <div class="frame-bar">
-              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="frame-file">consola — python evaluador_cedears.py</span>
-              <button type="button" class="frame-run" data-codigo="codigo-2" data-term="term-2">▶ Ejecutar</button>
-            </div>
-            <div class="frame-body frame-body--term">
-              <div class="term" id="term-2" role="log" aria-live="polite" aria-label="Consola interactiva del evaluador de CEDEARs">
-                <div class="term-line term-sys">$ python evaluador_cedears.py</div>
-                <div class="term-line term-sys">Presioná ▶ Ejecutar para correr el script con Python real en el navegador.</div>
+            <div class="lab-panel" id="panel-2" data-script="2">
+              <div class="console" id="consola-2">
+                <div class="console-bar">
+                  <span class="console-file">evaluador_cedears.py</span>
+                  <button type="button" class="panel-close" data-script="2" data-cierra="consola" aria-label="Cerrar la consola">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 7 10 10M17 7 7 17"/></svg>
+                  </button>
+                </div>
+                <div class="term" id="term-2" role="log" aria-live="polite" aria-label="Consola interactiva del evaluador de CEDEARs">
+                  <div class="term-line term-sys">$ python evaluador_cedears.py</div>
+                  <div class="term-line term-sys">Presioná ▶ Ejecutar para correr el script con Python real en el navegador.</div>
+                </div>
               </div>
-            </div>
-          </div>
-
-          <details class="lab-code">
-            <summary>Ver código</summary>
-            <div class="frame frame--editor">
-              <div class="frame-bar">
-                <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="frame-file">evaluador_cedears.py</span>
-              </div>
-              <div class="frame-body frame-body--code">
+              <div class="codeview" id="codigo-panel-2">
+                <div class="codeview-bar">
+                  <span class="codeview-file">evaluador_cedears.py</span>
+                  <button type="button" class="panel-close" data-script="2" data-cierra="codigo" aria-label="Cerrar el código">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 7 10 10M17 7 7 17"/></svg>
+                  </button>
+                </div>
+                <div class="codeview-body">
 <pre class="code"><code class="language-python" id="codigo-2">dato_valido=False
 while dato_valido==False:
     try:
@@ -399,40 +420,31 @@ for i in range(cantidad_acciones):
 
     input('\nPresioná Enter para salir')
 </code></pre>
+                </div>
               </div>
             </div>
-          </details>
-        </li>
 
-        <!-- Script 3 -->
-        <li class="project project--lab reveal">
-          <h4 class="lab-title">Evaluador de preguntas</h4>
-          <p class="lab-desc">
-            Un autotest para repasar conceptos de programación.
-          </p>
-
-          <div class="frame frame--terminal">
-            <div class="frame-bar">
-              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="frame-file">consola — python evaluador_preguntas.py</span>
-              <button type="button" class="frame-run" data-codigo="codigo-3" data-term="term-3">▶ Ejecutar</button>
-            </div>
-            <div class="frame-body frame-body--term">
-              <div class="term" id="term-3" role="log" aria-live="polite" aria-label="Consola interactiva del evaluador de preguntas">
-                <div class="term-line term-sys">$ python evaluador_preguntas.py</div>
-                <div class="term-line term-sys">Presioná ▶ Ejecutar para correr el script con Python real en el navegador.</div>
+            <div class="lab-panel" id="panel-3" data-script="3">
+              <div class="console" id="consola-3">
+                <div class="console-bar">
+                  <span class="console-file">evaluador_preguntas.py</span>
+                  <button type="button" class="panel-close" data-script="3" data-cierra="consola" aria-label="Cerrar la consola">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 7 10 10M17 7 7 17"/></svg>
+                  </button>
+                </div>
+                <div class="term" id="term-3" role="log" aria-live="polite" aria-label="Consola interactiva del evaluador de preguntas">
+                  <div class="term-line term-sys">$ python evaluador_preguntas.py</div>
+                  <div class="term-line term-sys">Presioná ▶ Ejecutar para correr el script con Python real en el navegador.</div>
+                </div>
               </div>
-            </div>
-          </div>
-
-          <details class="lab-code">
-            <summary>Ver código</summary>
-            <div class="frame frame--editor">
-              <div class="frame-bar">
-                <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="frame-file">evaluador_preguntas.py</span>
-              </div>
-              <div class="frame-body frame-body--code">
+              <div class="codeview" id="codigo-panel-3">
+                <div class="codeview-bar">
+                  <span class="codeview-file">evaluador_preguntas.py</span>
+                  <button type="button" class="panel-close" data-script="3" data-cierra="codigo" aria-label="Cerrar el código">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 7 10 10M17 7 7 17"/></svg>
+                  </button>
+                </div>
+                <div class="codeview-body">
 <pre class="code"><code class="language-python" id="codigo-3">import os
 
 terminos={
@@ -458,21 +470,22 @@ print(f"Resultado: {aciertos} de {total} aciertos")
 
 y = input("press enter")
 </code></pre>
+                </div>
               </div>
             </div>
-          </details>
-        </li>
 
-        </ol>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <!-- ============ HERRAMIENTAS ============ -->
-  <section class="section section--compact" aria-labelledby="herramientas-title">
-    <div class="wrap">
-      <h2 class="section-title reveal" id="herramientas-title">Herramientas que uso</h2>
-      <ul class="chips" data-stagger>
+  <!-- ============ 04 HERRAMIENTAS ============ -->
+  <section class="section" aria-labelledby="t-herramientas">
+    <div class="wrap section-grid">
+      <h2 class="section-title reveal" id="t-herramientas"><span class="section-index" aria-hidden="true">04</span>Herramientas que uso</h2>
+      <ul class="section-body chips" data-stagger>
         <li class="chip reveal">Claude</li>
         <li class="chip reveal">Claude Code</li>
         <li class="chip reveal">ChatGPT</li>
@@ -486,37 +499,39 @@ y = input("press enter")
     </div>
   </section>
 
-  <!-- ============ QUE ESTOY BUSCANDO ============ -->
-  <section class="section section--compact" aria-labelledby="buscando-title">
-    <div class="wrap" data-stagger>
-      <h2 class="section-title reveal" id="buscando-title">Qué estoy buscando</h2>
-      <p class="statement reveal">
-        Una pasantía que me permita tener mi primera experiencia profesional, donde pueda
-        aprender, implementar y mejorar mis habilidades. Disponibilidad presencial, híbrida o
-        remota.
-      </p>
+  <!-- ============ 05 QUE ESTOY BUSCANDO ============ -->
+  <section class="section" aria-labelledby="t-buscando">
+    <div class="wrap section-grid">
+      <h2 class="section-title reveal" id="t-buscando"><span class="section-index" aria-hidden="true">05</span>Qué estoy buscando</h2>
+      <div class="section-body">
+        <p class="statement reveal">
+          Una pasantía que me permita tener mi primera experiencia profesional, donde pueda
+          aprender, implementar y mejorar mis habilidades. Disponibilidad presencial, híbrida o
+          remota.
+        </p>
+      </div>
     </div>
   </section>
 
-  <!-- ============ CONTACTO ============ -->
-  <section class="section section--contact" id="contacto" aria-labelledby="contacto-title">
-    <div class="wrap" data-stagger>
-      <h2 class="section-title reveal" id="contacto-title">Contacto</h2>
-      <ul class="contact-list reveal">
+  <!-- ============ 06 CONTACTO ============ -->
+  <section class="section" id="contacto" aria-labelledby="t-contacto">
+    <div class="wrap section-grid">
+      <h2 class="section-title reveal" id="t-contacto"><span class="section-index" aria-hidden="true">06</span>Contacto</h2>
+      <ul class="section-body contact-list reveal">
         <li>
           <span class="contact-label">LinkedIn</span>
-          <a class="contact-link" href="https://linkedin.com/in/santiagomassieri" target="_blank" rel="noopener noreferrer">linkedin.com/in/santiagomassieri</a>
+          <a class="link" href="https://linkedin.com/in/santiagomassieri" target="_blank" rel="noopener noreferrer">linkedin.com/in/santiagomassieri</a>
         </li>
         <li>
           <span class="contact-label">Email</span>
-          <a class="contact-link" href="mailto:santiagomassieri1@gmail.com">santiagomassieri1@gmail.com</a>
+          <a class="link" href="mailto:santiagomassieri1@gmail.com">santiagomassieri1@gmail.com</a>
         </li>
         <li>
           <span class="contact-label">CV</span>
           <span class="contact-files">
-            <a class="contact-link" href="cv/Santiago-Massieri-CV-ES.pdf" download>Español (PDF)</a>
+            <a class="link" href="cv/Santiago-Massieri-CV-ES.pdf" download>Español (PDF)</a>
             <span class="contact-sep" aria-hidden="true">·</span>
-            <a class="contact-link" href="cv/Santiago-Massieri-CV-EN.pdf" download>English (PDF)</a>
+            <a class="link" href="cv/Santiago-Massieri-CV-EN.pdf" download>English (PDF)</a>
           </span>
         </li>
       </ul>
@@ -526,13 +541,17 @@ y = input("press enter")
 </main>
 
 <footer class="footer">
-  <div class="wrap">
+  <div class="wrap footer-inner">
     <p>Santiago Massieri · Buenos Aires, Argentina</p>
+    <p>Diseñada y construida con Claude Code</p>
   </div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
 <script src="js/anim.js" defer></script>
+<!-- lab.js va antes que runner.js a proposito: asi su clic en Ejecutar abre el
+     panel antes de que runner.js empiece a escribir en la consola. -->
+<script src="js/lab.js" defer></script>
 <script src="js/runner.js" defer></script>
 
 </body>
